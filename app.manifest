@@ -1,0 +1,67 @@
+# 项目名称
+QT       += core gui network widgets
+
+# 最低Qt版本要求（建议5.12及以上）
+greaterThan(QT_MAJOR_VERSION, 4): QT += core gui network widgets
+
+# 项目名称
+TARGET = CloudCompiler
+# 构建类型为应用程序
+TEMPLATE = app
+
+# UTF-8编码（解决中文乱码）
+CODECFORTR = UTF-8
+CODECFORSRC = UTF-8
+
+# 编译选项（Windows平台）
+win32 {
+    # 使用MSVC或MinGW的编译参数
+    QMAKE_CXXFLAGS += -utf-8  # 修正：MinGW用-utf-8而非/utf-8
+    QMAKE_CXXFLAGS += -Wall   # 显示警告
+    # 启用C++11及以上
+    CONFIG += c++11
+    # 控制台输出（调试用，可注释）
+    CONFIG += console
+    # 生成manifest文件（Windows高DPI支持）
+    QMAKE_MANIFEST += ./app.manifest
+}
+
+# 源文件列表
+SOURCES += \
+    main.cpp \
+    mainwindow.cpp \
+    codeeditor.cpp
+
+# 头文件列表
+HEADERS += \
+    mainwindow.h \
+    codeeditor.h
+
+# 【关键修复】删除不存在的资源文件引用（解决编译失败）
+# 如果你后续添加了.qrc文件，再取消注释并修改路径
+# RESOURCES += \
+#    resources.qrc
+
+# 安装路径（可选）
+win32 {
+    DESTDIR = ./bin  # 输出目录
+    OBJECTS_DIR = ./obj  # 中间文件目录
+    MOC_DIR = ./moc      # moc生成文件目录
+    RCC_DIR = ./rcc      # rcc生成文件目录
+}
+
+# 版本信息（Windows）
+VERSION = 2.0.0
+QMAKE_TARGET_COMPANY = "CloudCompile"
+QMAKE_TARGET_PRODUCT = "云端编译系统"
+QMAKE_TARGET_DESCRIPTION = "Qt云端编译客户端"
+QMAKE_TARGET_COPYRIGHT = "© 2025 CloudCompile"
+
+# 高DPI支持（Qt5.6+）
+CONFIG += qt_hidpi_scaling  # 修正：原中文错误，改为正确的qt_hidpi_scaling
+QT_AUTO_SCREEN_SCALE_FACTOR = 1
+
+# Windows平台：禁用自动生成的默认资源文件（解决resource.rc编译错误）
+win32 {
+    RC_FILE = # 清空默认资源文件关联
+}

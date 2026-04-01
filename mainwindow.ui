@@ -1,0 +1,196 @@
+<!-- 在mainwindow.ui文件中优化布局 -->
+<widget class="QMainWindow" name="MainWindow">
+    <!-- 添加菜单栏 -->
+    <widget class="QMenuBar" name="menuBar">
+        <property name="geometry">
+            <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>800</width>
+                <height>25</height>
+            </rect>
+        </property>
+        <widget class="QMenu" name="menuFile">
+            <property name="title">
+                <string>文件(&amp;F)</string>
+            </property>
+            <addaction name="actionNew"/>
+            <addaction name="actionOpen"/>
+            <addaction name="actionSave"/>
+            <addaction name="separator"/>
+            <addaction name="actionExit"/>
+        </widget>
+        <widget class="QMenu" name="menuSettings">
+            <property name="title">
+                <string>设置(&amp;S)</string>
+            </property>
+            <addaction name="actionAPI_Config"/>
+            <addaction name="actionTheme"/>
+        </widget>
+        <widget class="QMenu" name="menuHelp">
+            <property name="title">
+                <string>帮助(&amp;H)</string>
+            </property>
+            <addaction name="actionAbout"/>
+        </widget>
+    </widget>
+
+    <!-- 主窗口中央部件 -->
+    <widget class="QWidget" name="centralWidget">
+        <layout class="QVBoxLayout">
+            <!-- 工具栏区域 -->
+            <widget class="QToolBar" name="toolBar">
+                <property name="movable">
+                    <bool>false</bool>
+                </property>
+                <attribute name="toolBarArea">
+                    <enum>TopToolBarArea</enum>
+                </attribute>
+                <attribute name="toolBarBreak">
+                    <bool>false</bool>
+                </attribute>
+                <widget class="QLabel" name="labelLanguage">
+                    <property name="text">
+                        <string>语言:</string>
+                    </property>
+                </widget>
+                <widget class="QComboBox" name="languageCombo">
+                    <item>
+                        <property name="text">
+                            <string>C++</string>
+                        </property>
+                    </item>
+                    <item>
+                        <property name="text">
+                            <string>C</string>
+                        </property>
+                    </item>
+                    <item>
+                        <property name="text">
+                            <string>Python</string>
+                        </property>
+                    </item>
+                    <item>
+                        <property name="text">
+                            <string>Java</string>
+                        </property>
+                    </item>
+                    <item>
+                        <property name="text">
+                            <string>JavaScript</string>
+                        </property>
+                    </item>
+                </widget>
+                <widget class="QLabel" name="labelArgs">
+                    <property name="text">
+                        <string>编译参数:</string>
+                    </property>
+                </widget>
+                <widget class="QLineEdit" name="argsEdit">
+                    <property name="placeholderText">
+                        <string>-std=c++11 -O2</string>
+                    </property>
+                </widget>
+                <widget class="QPushButton" name="compileButton">
+                    <property name="text">
+                        <string>▶ 运行</string>
+                    </property>
+                    <property name="icon">
+                        <iconset resource="">
+                            <normaloff>:/icons/run.png</normaloff>play.png</iconset>
+                    </property>
+                    <property name="styleSheet">
+                        <string notr="true">QPushButton {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+QPushButton:hover {
+    background-color: #45a049;
+}
+QPushButton:disabled {
+    background-color: #cccccc;
+}</string>
+                    </property>
+                </widget>
+                <widget class="QPushButton" name="btnClearCode">
+                    <property name="text">
+                        <string>🗑️ 清空</string>
+                    </property>
+                    <property name="toolTip">
+                        <string>清空代码编辑器</string>
+                    </property>
+                </widget>
+                <widget class="QPushButton" name="btnFormat">
+                    <property name="text">
+                        <string>✨ 格式化</string>
+                    </property>
+                    <property name="toolTip">
+                        <string>格式化代码</string>
+                    </property>
+                </widget>
+            </widget>
+
+            <!-- 代码编辑区域 -->
+            <widget class="QGroupBox" name="groupCode">
+                <property name="title">
+                    <string>代码编辑器</string>
+                </property>
+                <layout class="QVBoxLayout">
+                    <widget class="QPlainTextEdit" name="codeEdit">
+                        <property name="placeholderText">
+                            <string>在这里输入您的代码...</string>
+                        </property>
+                        <property name="font">
+                            <font family="Consolas" pointSize="11"/>
+                        </property>
+                    </widget>
+                </layout>
+            </widget>
+
+            <!-- 输出区域 -->
+            <widget class="QGroupBox" name="groupOutput">
+                <property name="title">
+                    <string>输出结果</string>
+                </property>
+                <layout class="QVBoxLayout">
+                    <widget class="QTextEdit" name="outputEdit">
+                        <property name="readOnly">
+                            <bool>true</bool>
+                        </property>
+                        <property name="font">
+                            <font family="Consolas" pointSize="10"/>
+                        </property>
+                        <property name="acceptRichText">
+                            <bool>false</bool>
+                        </property>
+                    </widget>
+                </layout>
+            </widget>
+
+            <!-- 状态栏 -->
+            <widget class="QStatusBar" name="statusBar">
+                <property name="sizeGripEnabled">
+                    <bool>true</bool>
+                </property>
+                <widget class="QLabel" name="statusLabel">
+                    <property name="text">
+                        <string>准备就绪</string>
+                    </property>
+                </widget>
+                <widget class="QLabel" name="labelTime">
+                    <property name="text">
+                        <string>耗时: -</string>
+                    </property>
+                </widget>
+                <widget class="QLabel" name="labelAPI">
+                    <property name="text">
+                        <string>API: http://47.99.122.232/compile</string>
+                    </property>
+                </widget>
+            </widget>
+        </layout>
+    </widget>
+</widget>
